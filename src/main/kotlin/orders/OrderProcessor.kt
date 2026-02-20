@@ -8,9 +8,9 @@ package orders
  *   - Cancelled -> "Order {id} is cancelled: {reason}"
  */
 fun processOrder(order: Order): String {
-    return when(order.status) {
+    return when(val status = order.status) {
         is OrderStatus.Created -> "Order ${order.id} is new"
         is OrderStatus.Paid -> "Order ${order.id} is paid"
-        is OrderStatus.Cancelled -> "Order ${order.id} is cancelled: ${(order.status as OrderStatus.Cancelled).reason}"
+        is OrderStatus.Cancelled -> "Order ${order.id} is cancelled: ${status.reason}"
     }
 }
